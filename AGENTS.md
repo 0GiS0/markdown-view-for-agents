@@ -43,6 +43,8 @@ If a pull request should not appear in the changelog, use `skip-changelog`.
 
 - Use SemVer for plugin versions and git tags.
 - Keep the plugin header version and the `MD_FOR_AGENTS_VERSION` constant in `returngis-markdown-view-for-ai-agents.php` aligned with the `Stable tag` in `readme.txt`.
+- The `Stable tag` must always name a version that already exists under SVN `tags/`, because every `readme.txt` change merged into `main` is synced to WordPress.org. Between releases, keep all three at the latest released version and record pending changes under `= Unreleased =` in the `readme.txt` changelog.
+- Bump the version only in the release-preparation pull request: update all three, rename `= Unreleased =` to the new version, add its upgrade notice, and push the matching tag immediately after merging.
 - Decide the version bump in every release-facing pull request.
 
 SemVer rules for this repository:

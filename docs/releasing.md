@@ -26,6 +26,17 @@ The `🖼️ Update WordPress.org readme and assets` workflow runs when a push t
 publishes **both** `readme.txt` and all top-level PNG assets, even without a
 release tag. Do not merge or run it without authorization to publish.
 
+WordPress.org reads the released version from the `readme.txt` `Stable tag`,
+which must name an existing SVN `tags/X.Y.Z/` directory. Otherwise the
+directory warns and falls back to `trunk/`. Between releases, keep the
+`Stable tag`, plugin header and `MD_FOR_AGENTS_VERSION` at the latest released
+version, so Plugin Check passes, and list pending changes under an
+`= Unreleased =` changelog entry. Bump all three and rename that entry (adding
+its upgrade notice) only in the release-preparation pull request, then push the
+matching `vX.Y.Z` tag right after merging. The `🌐 Deploy to WordPress.org`
+workflow requires the tag, plugin header, `MD_FOR_AGENTS_VERSION` and
+`Stable tag` to match, and creates the SVN tag.
+
 The deployment workflows require the GitHub Actions secrets `SVN_USERNAME` and
 `SVN_PASSWORD`. The latter is generated in the WordPress.org profile's "Account
 & Security" section.

@@ -4,7 +4,7 @@ Tags: markdown, ai, agents, content, export
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.9
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,10 +64,6 @@ Yes. The plugin caches the generated Markdown for 1 hour using WordPress transie
 
 == Upgrade Notice ==
 
-= 1.0.9 =
-
-Updated the plugin display name to return(GiS); Markdown View for AI Agents.
-
 = 1.0.8 =
 
 Fixes password protection on Markdown requests and preserves literal Markdown syntax.
@@ -106,7 +102,7 @@ Initial public release.
 
 == Changelog ==
 
-= 1.0.9 =
+= Unreleased =
 * updated the plugin display name to `return(GiS); Markdown View for AI Agents`
 
 = 1.0.8 =
