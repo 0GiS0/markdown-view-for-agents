@@ -1,153 +1,71 @@
 # return(GiS); Markdown View for AI Agents
 
-<p align="center">
-  <img src=".wordpress-org/source/wp-markdown-for-agents-banner-retina.svg" alt="return(GiS); Markdown View for AI Agents banner" />
-</p>
+![WordPress, in Markdown. # Hello, agents. return(GiS) signature.](.wordpress-org/source/wp-markdown-for-agents-banner.png)
 
-<p align="center">
-  <a href="https://github.com/0GiS0/markdown-view-for-agents/releases/latest"><img src="https://img.shields.io/github/v/release/0GiS0/markdown-view-for-agents?display_name=tag&amp;label=latest%20release" alt="Latest release" /></a>
-  <a href="https://github.com/0GiS0/markdown-view-for-agents/releases/latest/download/returngis-markdown-view-for-ai-agents.zip"><img src="https://img.shields.io/badge/download-latest%20ZIP-2ea44f?logo=github" alt="Download ZIP" /></a>
-  <a href="https://github.com/0GiS0/markdown-view-for-agents/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/0GiS0/markdown-view-for-agents/ci.yml?branch=main&amp;label=ci" alt="CI" /></a>
-  <a href="https://wordpress.org/"><img src="https://img.shields.io/badge/WordPress-5.0%2B-21759B?logo=wordpress&amp;logoColor=white" alt="WordPress 5.0+" /></a>
-  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&amp;logoColor=white" alt="PHP 7.4+" /></a>
-  <a href="https://github.com/0GiS0/markdown-view-for-agents/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0%2B-blue" alt="License GPL-2.0+" /></a>
-</p>
+[![WordPress.org plugin version](https://img.shields.io/wordpress/plugin/v/returngis-markdown-view-for-ai-agents)](https://wordpress.org/plugins/returngis-markdown-view-for-ai-agents/)
+[![Latest GitHub release](https://img.shields.io/github/v/release/0GiS0/markdown-view-for-agents?display_name=tag&label=latest%20release)](https://github.com/0GiS0/markdown-view-for-agents/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/0GiS0/markdown-view-for-agents/ci.yml?branch=main&label=ci)](https://github.com/0GiS0/markdown-view-for-agents/actions/workflows/ci.yml)
+[![License: GPL-2.0 or later](https://img.shields.io/badge/license-GPL--2.0%2B-blue)](LICENSE)
 
-Turn WordPress posts and pages into clean Markdown for AI agents, automation tools, and humans. Add `?format=markdown` to any singular post or page URL and the plugin returns a Markdown response with YAML frontmatter and Markdown-friendly content.
+Serve WordPress posts and pages as Markdown for AI agents, automation, and readers.
+Add `?format=markdown` to a supported URL to receive the content with YAML frontmatter.
 
-> [!TIP]
-> Want the fastest install path? Download the latest plugin package here: [returngis-markdown-view-for-ai-agents.zip](https://github.com/0GiS0/markdown-view-for-agents/releases/latest/download/returngis-markdown-view-for-ai-agents.zip)
+**[Install from the WordPress.org Plugin Directory](https://wordpress.org/plugins/returngis-markdown-view-for-ai-agents/)**.
 
-This README is the GitHub landing page for releases, development, and creator links. The WordPress.org-specific plugin description stays in [readme.txt](https://github.com/0GiS0/markdown-view-for-agents/blob/main/readme.txt).
+## Installation
 
-## Why use it?
-
-- Exposes published posts and pages as `text/markdown`
-- Adds a visible "View as Markdown" button on the front end
-- Includes YAML frontmatter with title, author, date, taxonomy terms, and canonical URL
-- Converts headings, lists, links, images, blockquotes, code blocks, and tables into Markdown-friendly output
-- Caches generated output with WordPress transients for faster repeated requests
-- Keeps your normal theme rendering unchanged outside the optional Markdown endpoint
-
-## Install from WordPress.org
-
-The plugin is listed in the WordPress.org Plugin Directory: [return(GiS); Markdown View for AI Agents](https://wordpress.org/plugins/returngis-markdown-view-for-ai-agents/).
-
-1. In WordPress admin, go to Plugins > Add New Plugin.
+1. In WordPress, go to Plugins > Add New Plugin.
 2. Search for "return(GiS); Markdown View for AI Agents".
-3. Click Install Now, then Activate.
+3. Select Install Now, then Activate.
 
-## Install from GitHub release
+Alternatively, [download the latest GitHub ZIP](https://github.com/0GiS0/markdown-view-for-agents/releases/latest/download/returngis-markdown-view-for-ai-agents.zip)
+and install it through Plugins > Add New Plugin > Upload Plugin.
 
-Use this path if you prefer to download the ZIP directly.
+Requires WordPress 5.0 or later and PHP 7.4 or later.
 
-1. Download the latest release asset: [returngis-markdown-view-for-ai-agents.zip](https://github.com/0GiS0/markdown-view-for-agents/releases/latest/download/returngis-markdown-view-for-ai-agents.zip)
-2. In WordPress admin, go to Plugins > Add New Plugin > Upload Plugin.
-3. Upload the ZIP file and activate the plugin.
-4. Open any published post or page and click "View as Markdown", or append `?format=markdown` to the URL.
+## Access Markdown
 
-## Install from source
-
-This path is better if you want to inspect, modify, or contribute to the project.
+Append `?format=markdown` to a published post or page URL. If the URL already
+has a query string, append `&format=markdown` instead.
 
 ```bash
-cd wp-content/plugins/
-git clone https://github.com/0GiS0/markdown-view-for-agents.git
-cd markdown-view-for-agents
-composer install
+curl -L 'https://example.com/my-post/?format=markdown'
 ```
 
-Then activate the plugin from the WordPress admin panel.
+The response uses `text/markdown; charset=utf-8` and includes the
+`X-Robots-Tag: noindex` header. It starts with YAML frontmatter:
 
-If you want the packaged ZIP locally, run:
+```markdown
+---
+title: "My post"
+author: "Gisela Torres"
+date: "2026-03-08"
+url: "https://example.com/my-post/"
+---
 
-```bash
-chmod +x package-plugin.sh
-./package-plugin.sh
+# My post
+
+Article content in Markdown.
 ```
 
-That creates `dist/returngis-markdown-view-for-ai-agents.zip`.
-
-## Usage
-
-### In the browser
-
-Visit any published post or page and use the "View as Markdown" button injected by the plugin.
-
-### For agents and automation
-
-Append `?format=markdown` to any supported URL:
-
-```text
-https://yourblog.com/my-awesome-post/?format=markdown
-```
-
-The response is served as `text/markdown; charset=utf-8` and includes YAML frontmatter.
+Categories and tags are included when present. Common headings, links, images,
+lists, code blocks, blockquotes, and tables are converted to Markdown. Output is
+cached for one hour and refreshed when the post is updated.
 
 Password-protected posts and pages return HTTP 403 until the visitor supplies the
 password through WordPress. Authorized requests use the WordPress password cookie;
 protected responses are not cacheable by shared page caches.
 
-```markdown
----
-title: "My Awesome Post"
-author: "Gisela Torres"
-date: "2026-03-08"
-categories: ["Tech", "AI"]
-tags: ["wordpress", "markdown"]
-url: "https://yourblog.com/my-awesome-post/"
----
+The plugin also adds a "View as Markdown" button. Its text, icon, classes, and
+position can be changed under Settings > Markdown View; the button can be hidden
+without disabling the endpoint.
 
-# My Awesome Post
+## Project resources
 
-Article content in clean Markdown...
-```
+- [Development and local checks](docs/development.md)
+- [Release and WordPress.org asset workflow](docs/releasing.md)
+- [WordPress.org readme](readme.txt)
+- [GitHub releases](https://github.com/0GiS0/markdown-view-for-agents/releases)
+- [License](LICENSE)
 
-## Supported output
-
-| HTML element | Markdown output |
-| --- | --- |
-| `<h1>` to `<h6>` | `#` to `######` |
-| `<p>` | Paragraphs with blank-line separation |
-| `<strong>`, `<b>` | `**bold**` |
-| `<em>`, `<i>` | `*italic*` |
-| `<a href="...">` | `[text](url)` |
-| `<img>` | `![alt](src)` |
-| `<ul>`, `<ol>` | `- item` and `1. item` |
-| `<pre><code>` | Fenced code block |
-| `<blockquote>` | `> quote` |
-| `<table>` | Markdown table |
-| `<hr>` | `---` |
-| `<code>` | Inline code |
-
-## Requirements
-
-- WordPress 5.0 or newer
-- PHP 7.4 or newer
-
-## Project links
-
-- [WordPress.org plugin page](https://wordpress.org/plugins/returngis-markdown-view-for-ai-agents/)
-- [Latest release](https://github.com/0GiS0/markdown-view-for-agents/releases/latest)
-- [Download latest ZIP](https://github.com/0GiS0/markdown-view-for-agents/releases/latest/download/returngis-markdown-view-for-ai-agents.zip)
-- [Development guide](https://github.com/0GiS0/markdown-view-for-agents/blob/main/docs/development.md)
-- [Release workflow notes](https://github.com/0GiS0/markdown-view-for-agents/blob/main/docs/releasing.md)
-- [WordPress.org readme](https://github.com/0GiS0/markdown-view-for-agents/blob/main/readme.txt)
-
-## Follow the creator
-
-Built by [Gisela Torres](https://github.com/0GiS0). If you want more developer content around AI, GitHub, and tooling, you can follow these channels:
-
-<div align="center">
-
-[![YouTube Channel Subscribers](https://img.shields.io/youtube/channel/subscribers/UC140iBrEZbOtvxWsJ-Tb0lQ?style=for-the-badge&logo=youtube&logoColor=white&color=red)](https://www.youtube.com/c/GiselaTorres?sub_confirmation=1)
-[![GitHub Followers](https://img.shields.io/github/followers/0GiS0?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0GiS0)
-[![LinkedIn Follow](https://img.shields.io/badge/LinkedIn-Follow-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/giselatorresbuitrago/)
-[![X Follow](https://img.shields.io/badge/X-Follow-black?style=for-the-badge&logo=x&logoColor=white)](https://twitter.com/0GiS0)
-
-</div>
-
-
-## License
-
-GPL v2 or later. See [LICENSE](https://github.com/0GiS0/markdown-view-for-agents/blob/main/LICENSE).
+Created by [Gisela Torres](https://github.com/0GiS0).
