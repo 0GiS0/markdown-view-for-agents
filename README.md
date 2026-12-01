@@ -1,7 +1,7 @@
-# ReturnGIS Markdown View for AI Agents
+# return(GiS); Markdown View for AI Agents
 
 <p align="center">
-  <img src=".wordpress-org/source/wp-markdown-for-agents-banner-retina.svg" alt="ReturnGIS Markdown View for AI Agents banner" />
+  <img src=".wordpress-org/source/wp-markdown-for-agents-banner-retina.svg" alt="return(GiS); Markdown View for AI Agents banner" />
 </p>
 
 <p align="center">
@@ -31,10 +31,10 @@ This README is the GitHub landing page for releases, development, and creator li
 
 ## Install from WordPress.org
 
-The plugin is listed in the WordPress.org Plugin Directory: [ReturnGIS Markdown View for AI Agents](https://wordpress.org/plugins/returngis-markdown-view-for-ai-agents/).
+The plugin is listed in the WordPress.org Plugin Directory: [return(GiS); Markdown View for AI Agents](https://wordpress.org/plugins/returngis-markdown-view-for-ai-agents/).
 
 1. In WordPress admin, go to Plugins > Add New Plugin.
-2. Search for "ReturnGIS Markdown View for AI Agents".
+2. Search for "return(GiS); Markdown View for AI Agents".
 3. Click Install Now, then Activate.
 
 ## Install from GitHub release

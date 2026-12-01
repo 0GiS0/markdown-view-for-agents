@@ -1,10 +1,10 @@
-=== ReturnGIS Markdown View for AI Agents ===
+=== return(GiS); Markdown View for AI Agents ===
 Contributors: 0gis0
 Tags: markdown, ai, agents, content, export
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Serve WordPress posts and pages as clean Markdown for AI agents and automation t
 
 == Description ==
 
-ReturnGIS Markdown View for AI Agents adds a small button to singular posts and pages so visitors, crawlers, and AI agents can open a clean Markdown version of the content.
+return(GiS); Markdown View for AI Agents adds a small button to singular posts and pages so visitors, crawlers, and AI agents can open a clean Markdown version of the content.
 
 The same Markdown output is also available programmatically by appending `?format=markdown` to a post or page URL.
 
@@ -64,6 +64,10 @@ Yes. The plugin caches the generated Markdown for 1 hour using WordPress transie
 
 == Upgrade Notice ==
 
+= 1.0.9 =
+
+Updated the plugin display name to return(GiS); Markdown View for AI Agents.
+
 = 1.0.8 =
 
 Fixes password protection on Markdown requests and preserves literal Markdown syntax.
@@ -101,6 +105,9 @@ Improved WordPress.org readme content and public plugin metadata.
 Initial public release.
 
 == Changelog ==
+
+= 1.0.9 =
+* updated the plugin display name to `return(GiS); Markdown View for AI Agents`
 
 = 1.0.8 =
 * prevent unauthorized Markdown requests from exposing password-protected content, including cached output

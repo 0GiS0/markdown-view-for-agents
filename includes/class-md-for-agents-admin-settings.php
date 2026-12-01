@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin settings page for the ReturnGIS Markdown View for AI Agents plugin.
+ * Admin settings page for the return(GiS); Markdown View for AI Agents plugin.
  *
  * @package MD_For_Agents
  */
@@ -54,7 +54,7 @@ class MD_For_Agents_Admin_Settings {
 	 */
 	public function add_settings_page() {
 		add_options_page(
-			__( 'ReturnGIS Markdown View for AI Agents', 'returngis-markdown-view-for-ai-agents' ),
+			__( 'return(GiS); Markdown View for AI Agents', 'returngis-markdown-view-for-ai-agents' ),
 			__( 'Markdown View', 'returngis-markdown-view-for-ai-agents' ),
 			'manage_options',
 			self::PAGE_SLUG,
