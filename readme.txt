@@ -102,9 +102,6 @@ Initial public release.
 
 == Changelog ==
 
-= Unreleased =
-* updated the plugin display name to `return(GiS); Markdown View for AI Agents`
-
 = 1.0.8 =
 * prevent unauthorized Markdown requests from exposing password-protected content, including cached output
 * preserve Markdown syntax and metadata without HTML-escaping the response

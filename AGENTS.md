@@ -43,8 +43,9 @@ If a pull request should not appear in the changelog, use `skip-changelog`.
 
 - Use SemVer for plugin versions and git tags.
 - Keep the plugin header version and the `MD_FOR_AGENTS_VERSION` constant in `returngis-markdown-view-for-ai-agents.php` aligned with the `Stable tag` in `readme.txt`.
-- The published `Stable tag` must always name a version that exists under SVN `tags/`. Between releases, keep all three at the latest released version and record pending changes under `= Unreleased =` in the `readme.txt` changelog.
-- Bump the version only in the release-preparation pull request: update all three, rename `= Unreleased =` to the new version, add its upgrade notice, and push the matching tag right after merging. The readme sync skips a `Stable tag` whose SVN tag does not exist yet, so the tag deploy publishes the new readme together with its SVN tag.
+- The published `Stable tag` must always name a version that exists under SVN `tags/`. Between releases, keep all three at the latest released version. The `readme.txt` changelog and upgrade notice list only released versions; pending changes are tracked by their merged pull requests and changelog labels.
+- The readme sync also copies `readme.txt` into the SVN `tags/<Stable tag>/` directory, so readme edits merged into `main` (for example, the display name) appear on the listing of the latest released version.
+- Bump the version only in the release-preparation pull request: update all three, add the new version's changelog entry and upgrade notice from the pull requests merged since the last tag, and push the matching tag right after merging. The readme sync skips a `Stable tag` whose SVN tag does not exist yet, so the tag deploy publishes the new readme together with its SVN tag.
 - Decide the version bump in every release-facing pull request.
 
 SemVer rules for this repository:

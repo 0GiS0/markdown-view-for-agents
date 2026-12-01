@@ -30,10 +30,11 @@ WordPress.org reads the released version from the `readme.txt` `Stable tag`,
 which must name an existing SVN `tags/X.Y.Z/` directory. Otherwise the
 directory warns and falls back to `trunk/`. Between releases, keep the
 `Stable tag`, plugin header and `MD_FOR_AGENTS_VERSION` at the latest released
-version, so Plugin Check passes, and list pending changes under an
-`= Unreleased =` changelog entry. Bump all three and rename that entry (adding
-its upgrade notice) only in the release-preparation pull request, then push the
-matching `vX.Y.Z` tag right after merging.
+version, so Plugin Check passes. The `readme.txt` changelog and upgrade notice
+list only released versions; pending changes are tracked by their merged pull
+requests and changelog labels. Bump all three and add the new version's
+changelog entry and upgrade notice only in the release-preparation pull
+request, then push the matching `vX.Y.Z` tag right after merging.
 
 The readme sync first checks that SVN `tags/<Stable tag>/` exists. If it does
 not (HTTP 404), the sync is skipped with a warning, so merging a release
@@ -42,6 +43,10 @@ order the two workflows run in. The `🌐 Deploy to WordPress.org` workflow then
 requires the tag, plugin header, `MD_FOR_AGENTS_VERSION` and `Stable tag` to
 match, and publishes the plugin files (including `readme.txt`), the assets and
 the SVN tag together. Any other HTTP status fails the sync.
+
+When the SVN tag exists, the sync updates both `trunk/readme.txt` and
+`tags/<Stable tag>/readme.txt`. Readme edits merged into `main`, such as a new
+display name, therefore appear on the listing of the latest released version.
 
 The deployment workflows require the GitHub Actions secrets `SVN_USERNAME` and
 `SVN_PASSWORD`. The latter is generated in the WordPress.org profile's "Account
