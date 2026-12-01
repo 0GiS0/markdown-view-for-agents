@@ -44,6 +44,15 @@ requires the tag, plugin header, `MD_FOR_AGENTS_VERSION` and `Stable tag` to
 match, and publishes the plugin files (including `readme.txt`), the assets and
 the SVN tag together. Any other HTTP status fails the sync.
 
+The sync also skips a stale run: if SVN `trunk/readme.txt` already declares a
+newer `Stable tag` whose SVN tag exists, a delayed run for an older commit
+would revert the published release, so it stops with a warning. A newer
+`Stable tag` without an SVN tag, like the earlier unreleased 1.0.9, does not
+block the sync. A failure to read the trunk readme fails the sync. A narrow
+race remains: a deploy that commits between this check and the action's SVN
+checkout. If that happens, check the trunk `Stable tag` and re-run the
+deploy for the latest tag.
+
 When the SVN tag exists, the sync updates both `trunk/readme.txt` and
 `tags/<Stable tag>/readme.txt`. Readme edits merged into `main`, such as a new
 display name, therefore appear on the listing of the latest released version.

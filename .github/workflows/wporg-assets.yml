@@ -25,31 +25,43 @@ jobs:
       - name: "📥 Check out repository"
         uses: actions/checkout@v7
 
-      # A Stable tag without its SVN tag means an unreleased version: skip, and let
-      # the tag-triggered deploy publish the readme and assets with the new tag.
-      - name: "🏷️ Check Stable tag exists in SVN"
+      # Skip when the Stable tag has no SVN tag yet (unreleased: the tag deploy
+      # publishes the readme), or when trunk already declares a newer released
+      # Stable tag (a delayed run must not revert a newer release).
+      - name: "🏷️ Check Stable tag against SVN"
         id: stable
         env:
-          SLUG: returngis-markdown-view-for-ai-agents
+          SVN_URL: https://plugins.svn.wordpress.org/returngis-markdown-view-for-ai-agents
         run: |
           set -euo pipefail
+          semver='^[0-9]+\.[0-9]+\.[0-9]+$'
+          skip() { echo "::warning::$1"; echo "sync=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          tag_status() { curl -sS -o /dev/null -w '%{http_code}' "$SVN_URL/tags/$1/"; }
+
           stable=$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | head -n1 | tr -d '[:space:]')
-          if [[ ! "$stable" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          if [[ ! "$stable" =~ $semver ]]; then
             echo "::error::readme.txt Stable tag '$stable' must use the format X.Y.Z"
             exit 1
           fi
-          status=$(curl -sS -o /dev/null -w '%{http_code}' "https://plugins.svn.wordpress.org/$SLUG/tags/$stable/")
+          status=$(tag_status "$stable")
           case "$status" in
-            200) echo "sync=true" >> "$GITHUB_OUTPUT" ;;
-            404)
-              echo "::warning::SVN tags/$stable does not exist yet; skipping sync. The v$stable deploy will publish the readme and assets."
-              echo "sync=false" >> "$GITHUB_OUTPUT"
-              ;;
-            *)
-              echo "::error::Unexpected HTTP $status checking SVN tags/$stable"
-              exit 1
-              ;;
+            200) ;;
+            404) skip "SVN tags/$stable does not exist yet; skipping sync. The v$stable deploy will publish the readme and assets." ;;
+            *) echo "::error::Unexpected HTTP $status checking SVN tags/$stable"; exit 1 ;;
           esac
+
+          trunk_readme=$(curl -sSf "$SVN_URL/trunk/readme.txt")
+          published=$(printf '%s\n' "$trunk_readme" | sed -n 's/^Stable tag:[[:space:]]*//p' | head -n1 | tr -d '[:space:]')
+          if [[ "$published" =~ $semver && "$published" != "$stable" ]] \
+            && [[ "$(printf '%s\n%s\n' "$stable" "$published" | sort -V | tail -n1)" == "$published" ]]; then
+            status=$(tag_status "$published")
+            case "$status" in
+              200) skip "trunk already publishes newer released Stable tag $published; skipping stale sync of $stable." ;;
+              404) ;;
+              *) echo "::error::Unexpected HTTP $status checking SVN tags/$published"; exit 1 ;;
+            esac
+          fi
+          echo "sync=true" >> "$GITHUB_OUTPUT"
 
       - name: "🗂️ Prepare PNG assets"
         if: steps.stable.outputs.sync == 'true'
