@@ -25,7 +25,34 @@ jobs:
       - name: "📥 Check out repository"
         uses: actions/checkout@v7
 
+      # A Stable tag without its SVN tag means an unreleased version: skip, and let
+      # the tag-triggered deploy publish the readme and assets with the new tag.
+      - name: "🏷️ Check Stable tag exists in SVN"
+        id: stable
+        env:
+          SLUG: returngis-markdown-view-for-ai-agents
+        run: |
+          set -euo pipefail
+          stable=$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | head -n1 | tr -d '[:space:]')
+          if [[ ! "$stable" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::readme.txt Stable tag '$stable' must use the format X.Y.Z"
+            exit 1
+          fi
+          status=$(curl -sS -o /dev/null -w '%{http_code}' "https://plugins.svn.wordpress.org/$SLUG/tags/$stable/")
+          case "$status" in
+            200) echo "sync=true" >> "$GITHUB_OUTPUT" ;;
+            404)
+              echo "::warning::SVN tags/$stable does not exist yet; skipping sync. The v$stable deploy will publish the readme and assets."
+              echo "sync=false" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "::error::Unexpected HTTP $status checking SVN tags/$stable"
+              exit 1
+              ;;
+          esac
+
       - name: "🗂️ Prepare PNG assets"
+        if: steps.stable.outputs.sync == 'true'
         run: |
           set -euo pipefail
           mkdir -p wporg-assets
@@ -33,6 +60,7 @@ jobs:
           ls wporg-assets
 
       - name: "🖼️ Update readme and assets"
+        if: steps.stable.outputs.sync == 'true'
         uses: 10up/action-wordpress-plugin-asset-update@stable
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}

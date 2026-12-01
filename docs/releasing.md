@@ -33,9 +33,15 @@ directory warns and falls back to `trunk/`. Between releases, keep the
 version, so Plugin Check passes, and list pending changes under an
 `= Unreleased =` changelog entry. Bump all three and rename that entry (adding
 its upgrade notice) only in the release-preparation pull request, then push the
-matching `vX.Y.Z` tag right after merging. The `🌐 Deploy to WordPress.org`
-workflow requires the tag, plugin header, `MD_FOR_AGENTS_VERSION` and
-`Stable tag` to match, and creates the SVN tag.
+matching `vX.Y.Z` tag right after merging.
+
+The readme sync first checks that SVN `tags/<Stable tag>/` exists. If it does
+not (HTTP 404), the sync is skipped with a warning, so merging a release
+pull request never publishes a `Stable tag` ahead of its SVN tag, whatever
+order the two workflows run in. The `🌐 Deploy to WordPress.org` workflow then
+requires the tag, plugin header, `MD_FOR_AGENTS_VERSION` and `Stable tag` to
+match, and publishes the plugin files (including `readme.txt`), the assets and
+the SVN tag together. Any other HTTP status fails the sync.
 
 The deployment workflows require the GitHub Actions secrets `SVN_USERNAME` and
 `SVN_PASSWORD`. The latter is generated in the WordPress.org profile's "Account
