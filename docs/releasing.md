@@ -14,7 +14,9 @@ is published from the [SVN repository](https://plugins.svn.wordpress.org/returng
 
 The original banner is `.wordpress-org/source/wp-markdown-for-agents-banner.png`.
 The listing uses `banner-772x250.png` and `banner-1544x500.png`; both are
-proportionally resized and center-cropped from that source. Files in
+proportionally resized and center-cropped from that source. The icons
+`icon-128x128.png` and `icon-256x256.png` are resized from the square
+`.wordpress-org/source/wp-markdown-for-agents-icon.png`. Files in
 `.wordpress-org/source/` are not uploaded.
 
 ## Publishing workflows
