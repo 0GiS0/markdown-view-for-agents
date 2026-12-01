@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="ReturnGIS Markdown View for AI Agents">
+<ruleset name="return(GiS); Markdown View for AI Agents">
   <description>PHP quality and security checks for the plugin.</description>
 
   <file>returngis-markdown-view-for-ai-agents.php</file>
