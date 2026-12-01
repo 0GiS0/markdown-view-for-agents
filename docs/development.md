@@ -48,6 +48,17 @@ Install the PHP development tools:
 composer install
 ```
 
+Run the HTTP endpoint regression tests against a **disposable local site** with
+this checkout activated (the test creates and deletes temporary posts and pages):
+
+```bash
+wp --path=/srv/wordpress eval-file /workspaces/returngis-markdown-view-for-ai-agents/tests/test-markdown-endpoint.php
+```
+
+The WordPress site URL must be reachable from the WP-CLI process. The test checks
+literal Markdown, response headers, password cookies, and cold/warm transient
+caches for both posts and pages. Do not run it against production.
+
 Install the git hooks for this repository:
 
 ```bash
