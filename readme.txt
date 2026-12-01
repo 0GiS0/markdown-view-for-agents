@@ -4,7 +4,7 @@ Tags: markdown, ai, agents, content, export
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,10 @@ Yes. The plugin caches the generated Markdown for 1 hour using WordPress transie
 
 == Upgrade Notice ==
 
+= 1.0.8 =
+
+Fixes password protection on Markdown requests and preserves literal Markdown syntax.
+
 = 1.0.7 =
 
 Updated the `Tested up to` header to WordPress 7.1.
@@ -97,6 +101,10 @@ Improved WordPress.org readme content and public plugin metadata.
 Initial public release.
 
 == Changelog ==
+
+= 1.0.8 =
+* prevent unauthorized Markdown requests from exposing password-protected content, including cached output
+* preserve Markdown syntax and metadata without HTML-escaping the response
 
 = 1.0.7 =
 * updated the `Tested up to` header to WordPress 7.1

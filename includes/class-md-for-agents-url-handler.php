@@ -51,6 +51,20 @@ class MD_For_Agents_URL_Handler {
 			exit;
 		}
 
+		// Explicit directives also protect shared caches on WordPress before 6.8.
+		if ( ! empty( $post->post_password ) ) {
+			nocache_headers();
+			header( 'Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private' );
+		}
+
+		if ( post_password_required( $post ) ) {
+			status_header( 403 );
+			header( 'Content-Type: text/markdown; charset=utf-8' );
+			header( 'X-Robots-Tag: noindex' );
+			echo '# 403 - Password required';
+			exit;
+		}
+
 		$markdown = $this->converter->convert_post( $post );
 
 		// Serve as plain text markdown.
@@ -58,7 +72,8 @@ class MD_For_Agents_URL_Handler {
 		header( 'Content-Type: text/markdown; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex' );
 
-		echo esc_html( $markdown );
+		// This is a text/markdown response, not an HTML document.
+		echo $markdown; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML escaping would corrupt the Markdown response.
 		exit;
 	}
 }

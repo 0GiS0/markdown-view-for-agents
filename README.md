@@ -84,6 +84,10 @@ https://yourblog.com/my-awesome-post/?format=markdown
 
 The response is served as `text/markdown; charset=utf-8` and includes YAML frontmatter.
 
+Password-protected posts and pages return HTTP 403 until the visitor supplies the
+password through WordPress. Authorized requests use the WordPress password cookie;
+protected responses are not cacheable by shared page caches.
+
 ```markdown
 ---
 title: "My Awesome Post"
