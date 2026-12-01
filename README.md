@@ -1,6 +1,6 @@
 # return(GiS); Markdown View for AI Agents
 
-![WordPress, in Markdown. # Hello, agents. return(GiS) signature.](.wordpress-org/source/wp-markdown-for-agents-banner.png)
+![WordPress, in Markdown. # Hello, agents. Made with ♥ by return(GiS);](.wordpress-org/source/wp-markdown-for-agents-banner.png)
 
 [![WordPress.org plugin version](https://img.shields.io/wordpress/plugin/v/returngis-markdown-view-for-ai-agents)](https://wordpress.org/plugins/returngis-markdown-view-for-ai-agents/)
 [![Latest GitHub release](https://img.shields.io/github/v/release/0GiS0/markdown-view-for-agents?display_name=tag&label=latest%20release)](https://github.com/0GiS0/markdown-view-for-agents/releases/latest)
