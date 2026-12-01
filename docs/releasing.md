@@ -48,10 +48,19 @@ The sync also skips a stale run: if SVN `trunk/readme.txt` already declares a
 newer `Stable tag` whose SVN tag exists, a delayed run for an older commit
 would revert the published release, so it stops with a warning. A newer
 `Stable tag` without an SVN tag, like the earlier unreleased 1.0.9, does not
-block the sync. A failure to read the trunk readme fails the sync. A narrow
-race remains: a deploy that commits between this check and the action's SVN
-checkout. If that happens, check the trunk `Stable tag` and re-run the
-deploy for the latest tag.
+block the sync. A failure to read the trunk readme fails the sync. An
+intentional rollback (for example, pointing `Stable tag` back to 1.0.8 after a
+broken 1.0.9) looks the same as a stale run and is skipped on push. After
+authorization, publish it by running `🖼️ Update WordPress.org readme and
+assets` manually with `allow_downgrade` enabled:
+
+```bash
+gh workflow run wporg-assets.yml -f allow_downgrade=true
+```
+
+A narrow race remains: a deploy that commits between this check and the
+action's SVN checkout. If that happens, check the trunk `Stable tag` and re-run
+the deploy for the latest tag.
 
 When the SVN tag exists, the sync updates both `trunk/readme.txt` and
 `tags/<Stable tag>/readme.txt`. Readme edits merged into `main`, such as a new
