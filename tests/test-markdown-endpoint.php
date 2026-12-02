@@ -7,6 +7,10 @@
  * @package MD_For_Agents
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit( 1 );
+}
+
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 	exit( 1 );
 }

@@ -88,8 +88,8 @@
         "check",
         "returngis-markdown-view-for-ai-agents",
         "--require=/srv/wordpress/wp-content/plugins/plugin-check/cli.php",
-        "--exclude-directories=.devcontainer,.github,vendor,dist",
-        "--exclude-files=.gitignore,install-git-hooks.sh,package-plugin.sh,phpcs.xml.dist,AGENTS.md"
+        "--exclude-directories=.devcontainer,.github,vendor,dist,.git",
+        "--exclude-files=.git,.gitignore,install-git-hooks.sh,package-plugin.sh,phpcs.xml.dist,AGENTS.md"
       ],
       "problemMatcher": [],
       "group": "test"

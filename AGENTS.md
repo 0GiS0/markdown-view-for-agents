@@ -12,7 +12,8 @@
 
 - Run the relevant local checks whenever you implement or modify behavior.
 - At minimum, run `composer lint:php` before opening or updating a pull request.
-- Run the local Plugin Check validation before pushing changes or updating a pull request. Use `wp --path=/srv/wordpress plugin check returngis-markdown-view-for-ai-agents --require=/srv/wordpress/wp-content/plugins/plugin-check/cli.php --exclude-directories=.devcontainer,.github,vendor,dist --exclude-files=.gitignore,install-git-hooks.sh,package-plugin.sh,phpcs.xml.dist,AGENTS.md` or the equivalent `plugin check` VS Code task.
+- Run the local Plugin Check validation before pushing changes or updating a pull request. Use `wp --path=/srv/wordpress plugin check returngis-markdown-view-for-ai-agents --require=/srv/wordpress/wp-content/plugins/plugin-check/cli.php --exclude-directories=.devcontainer,.github,vendor,dist,.git --exclude-files=.git,.gitignore,install-git-hooks.sh,package-plugin.sh,phpcs.xml.dist,AGENTS.md` or the equivalent `plugin check` VS Code task.
+- Exclude `.git` as both a directory and a file because Git clones use a directory while Git worktrees use a pointer file; keep tests included so Plugin Check still validates test PHP guards and patterns.
 - Run `composer lint` when you want the repository-standard PHPCS checks.
 - If packaging, release automation, or distributable contents changed, also verify `./package-plugin.sh` or the equivalent packaging task.
 - Do not merge changes that have not been validated locally unless there is a documented reason.
